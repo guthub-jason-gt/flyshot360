@@ -91,10 +91,12 @@
         showing = base;
         hv.classList.remove('is-playing');
         var can = hv.canPlayType('video/webm; codecs="vp9"');
-        hv.src = base + (can ? '.webm' : '.mp4');
+        /* the build's version stamp goes on the address, so a browser never plays a stale copy of the film */
+        var stamp = hv.getAttribute('data-v') ? '?v=' + hv.getAttribute('data-v') : '';
+        hv.src = base + (can ? '.webm' : '.mp4') + stamp;
         hv.muted = true;
         hv.addEventListener('playing', function () { hv.classList.add('is-playing'); }, { once: true });
-        hv.addEventListener('error', function () { if (/\.webm$/.test(hv.src)) { hv.src = base + '.mp4'; hv.play().catch(function () {}); } }, { once: true });
+        hv.addEventListener('error', function () { if (/\.webm(\?|$)/.test(hv.src)) { hv.src = base + '.mp4' + stamp; hv.play().catch(function () {}); } }, { once: true });
         var p = hv.play();
         if (p && p.catch) p.catch(function () {});
       };
