@@ -82,10 +82,14 @@
     var conn = navigator.connection || {};
     var lite = reduce || conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '');
     if (!lite) {
+      /* An upright window gets the tall film, any other shape the wide one. If the window changes shape
+         (a phone turned on its side, a browser window dragged narrower), the film changes with it. */
+      var upright = window.matchMedia('(max-aspect-ratio: 4/5)'), showing = '';
       var startFilm = function () {
-        var tall = window.matchMedia('(max-aspect-ratio: 4/5)').matches;
-        var base = hv.getAttribute(tall ? 'data-tall' : 'data-wide');
-        if (!base) return;
+        var base = hv.getAttribute(upright.matches ? 'data-tall' : 'data-wide');
+        if (!base || base === showing) return;
+        showing = base;
+        hv.classList.remove('is-playing');
         var can = hv.canPlayType('video/webm; codecs="vp9"');
         hv.src = base + (can ? '.webm' : '.mp4');
         hv.muted = true;
@@ -96,6 +100,9 @@
       };
       if (doc.readyState === 'complete') setTimeout(startFilm, 300);
       else window.addEventListener('load', function () { setTimeout(startFilm, 300); });
+      var reshape = function () { if (showing) startFilm(); };
+      if (upright.addEventListener) upright.addEventListener('change', reshape);
+      else if (upright.addListener) upright.addListener(reshape);
       if ('IntersectionObserver' in window) {
         new IntersectionObserver(function (es) {
           es.forEach(function (en) {
