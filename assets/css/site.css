@@ -193,7 +193,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .hero__scrim { background:
     linear-gradient(180deg, rgba(8, 7, 7, .62) 0%, rgba(8, 7, 7, 0) 16%),
     linear-gradient(0deg, #0d0b0a 0%, #0d0b0a 21%, rgba(13, 11, 10, .88) 33%, rgba(13, 11, 10, .4) 50%, rgba(13, 11, 10, 0) 64%); }
-  .hero .eyebrow { font-size: .66rem; letter-spacing: .15em; gap: 9px; }
+  .hero .eyebrow { font-size: .66rem; letter-spacing: .15em; gap: 9px; text-shadow: 0 1px 2px rgba(8, 7, 7, .85), 0 0 14px rgba(8, 7, 7, .7); }
   .hero .eyebrow::before { width: 22px; }
   .hero__sub { font-size: 1rem; margin-top: 14px; }
   .hero__actions { margin-top: 20px; gap: 6px 18px; align-items: center; }
