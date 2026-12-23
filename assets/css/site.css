@@ -140,20 +140,49 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .drawer__foot { display: grid; gap: 16px; }
 .drawer__foot .btn { width: 100%; }
 
-/* The full menu needs about 1,180px in English. Below 1,200px the three-line menu button takes over.
-   Between 1,200 and 1,500px the spacing, the text and the logo tighten smoothly so nothing is pushed off the edge. */
-@media (min-width: 1200px) {
-  :root { --header-h: 84px; }
-  .site-header .wrap { gap: clamp(12px, 1.3vw, 18px); }
+/* The menu has three forms, by window width:
+   - 1,200px and wider: every name on one line.
+   - 820 to 1,199px ("stacked"): the names stay, but the longer ones sit on two lines ("Casas y / colonias"),
+     the site's name sits on two lines beside the emblem, and under 1,000px the WhatsApp button keeps only
+     its icon. Spacing and text tighten smoothly as the window narrows.
+   - under 820px: the three-line menu button, as on a phone.
+   (Jason, 2026-12-22: on a computer the names should stay until the window is much smaller.) */
+@media (min-width: 820px) {
+  :root { --header-h: 76px; }
   .burger, .drawer { display: none; }
-  .nav { display: flex; align-items: center; gap: clamp(10px, calc(7vw - 73px), 34px); font-size: clamp(.84rem, calc(.3rem + .72vw), .93rem); font-weight: 550; }
+  .site-header .wrap { gap: clamp(10px, 1.3vw, 18px); }
+  .nav { display: flex; align-items: center; gap: clamp(9px, calc(2.6vw - 12px), 22px); font-size: clamp(.78rem, calc(.52rem + .5vw), .86rem); font-weight: 550; line-height: 1.16; }
   .nav a { position: relative; padding: 8px 0; color: var(--muted); transition: color .25s; white-space: nowrap; }
+  .nav a .w { display: block; }
   .nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 1px; background: var(--bee); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease); }
   .nav a:hover, .nav a[aria-current="page"] { color: var(--text); }
   .nav a:hover::after, .nav a[aria-current="page"]::after { transform: scaleX(1); }
-  .header-cta { display: inline-flex; padding-inline: clamp(13px, 1.25vw, 18px); }
-  .brand { font-size: clamp(.92rem, calc(.1rem + 1.06vw), 1.06rem); }
+  .site-header:not(.is-solid) .nav a { color: rgba(246, 243, 236, .9); text-shadow: 0 1px 2px rgba(8, 7, 7, .55), 0 0 12px rgba(8, 7, 7, .55); }
+  .site-header:not(.is-solid) .brand__name { text-shadow: 0 1px 2px rgba(8, 7, 7, .5), 0 0 12px rgba(8, 7, 7, .5); }
+  .header-cta { display: inline-flex; }
+  .brand { font-size: clamp(.8rem, calc(.2rem + 1.15vw), .92rem); gap: 9px; }
+  .brand__name { display: inline-flex; flex-direction: column; gap: 2px; }
+  .brand__name .w:first-child .brand__vs { padding-right: 0; }
+  .brand__mark { width: 38px; height: 38px; }
+  .header-tools { gap: 8px; }
+}
+@media (min-width: 820px) and (max-width: 999.98px) {
+  /* the WhatsApp button keeps its icon; its word stays for screen readers */
+  .header-cta { width: 44px; padding: 0; gap: 0; }
+  .header-cta span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .lang a, .lang span { padding: 7px 8px; }
+}
+@media (min-width: 1200px) {
+  :root { --header-h: 84px; }
+  .site-header .wrap { gap: clamp(12px, 1.3vw, 18px); }
+  .nav { gap: clamp(10px, calc(7vw - 73px), 34px); font-size: clamp(.84rem, calc(.3rem + .72vw), .93rem); line-height: inherit; }
+  .nav a .w { display: inline; }
+  .header-cta { padding-inline: clamp(13px, 1.25vw, 18px); }
+  .brand { font-size: clamp(.92rem, calc(.1rem + 1.06vw), 1.06rem); gap: 11px; }
+  .brand__name { display: inline; }
+  .brand__name .w:first-child .brand__vs { padding-right: .12em; }
   .brand__mark { width: clamp(38px, 3vw, 44px); height: clamp(38px, 3vw, 44px); }
+  .header-tools { gap: 10px; }
 }
 
 /* ---------- Hero (home) ---------- */
@@ -208,7 +237,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .hero__media, .hero__scrim { bottom: auto; height: var(--hero-film); }
   .hero__media img, .hero__media video { object-position: 69% 46%; }
   .hero__scrim { background:
-    linear-gradient(180deg, rgba(8, 7, 7, .62) 0%, rgba(8, 7, 7, 0) 26%),
+    linear-gradient(180deg, rgba(8, 7, 7, .84) 0%, rgba(8, 7, 7, .56) 13%, rgba(8, 7, 7, 0) 34%),
     linear-gradient(0deg, #0d0b0a 0%, rgba(13, 11, 10, .86) 13%, rgba(13, 11, 10, .32) 34%, rgba(13, 11, 10, 0) 54%); }
   .hero__content { padding-top: calc(var(--hero-film) - 46px); padding-bottom: 30px; }
   .hero__title { font-size: clamp(2.35rem, 7.4vw, 4.4rem); max-width: 14em; }
@@ -454,7 +483,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .dock.is-up { transform: none; }
 .dock .btn { flex: 1; box-shadow: 0 16px 34px -12px rgba(0, 0, 0, .7); }
 .nav-open .dock { transform: translateY(140%); }
-@media (min-width: 900px) { .dock { display: none; } }
+@media (min-width: 820px) { .dock { display: none; } }
 
 /* ---------- Rich text ---------- */
 .rich > * + * { margin-top: 1.05em; }
