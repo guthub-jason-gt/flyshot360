@@ -1,4 +1,4 @@
-/* Zánganos vs. Zancudos: site styles. Mobile first. */
+/* Site styles. Mobile first. */
 
 /* ---------- Fonts ---------- */
 @font-face { font-family: "Archivo"; src: url("../fonts/archivo-latin.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-style: normal; font-display: swap;
@@ -73,6 +73,16 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .section--paper .lede { color: var(--on-paper-muted); }
 .eyebrow { display: inline-flex; align-items: center; gap: 12px; font-stretch: 110%; font-weight: 650; font-size: .76rem; letter-spacing: .2em; text-transform: uppercase; color: var(--bee); }
 .eyebrow::before { content: ""; width: 34px; height: 1px; background: currentColor; flex: none; }
+/* a name with a short label after it ("Zánganos vs. Zancudos · un chiste entre hermanos"); the label drops to
+   a second line when the window is too narrow for both */
+.eyebrow--note { flex-wrap: wrap; row-gap: 6px; }
+.eyebrow__note { color: var(--muted); }
+.eyebrow__note::before { content: "·"; margin-right: 12px; color: var(--bee); }
+@media (max-width: 660px) {
+  /* on its own line, under the name, without the dot */
+  .eyebrow__note { flex-basis: 100%; margin-left: 46px; }
+  .eyebrow__note::before { content: none; }
+}
 .section--paper .eyebrow { color: var(--on-paper); }
 .section--paper .eyebrow::before { height: 2px; background: var(--bee-logo); }
 .mono { font-family: var(--mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); }
@@ -108,9 +118,18 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .brand { display: inline-flex; align-items: center; gap: 11px; font-stretch: 118%; font-weight: 800; font-size: .98rem; letter-spacing: -.01em; line-height: 1; white-space: nowrap; }
 .brand__mark { width: 38px; height: 38px; flex: none; }
 .brand__vs { font-family: var(--serif); font-style: italic; font-weight: 400; font-stretch: 100%; color: var(--bee); font-size: 1.22em; padding-inline: .12em; }
+/* The name beside the emblem is "Flyshot360 Fumigación". The number takes the accent typeface the "vs." had and
+   sits tight against the word (or after a space, if the name in site.json is written with one).
+   Under 360px only the emblem shows; from 360px the short name; from 460px the full name. */
+.brand .brand__name .w:first-child .brand__num { padding-inline: .05em 0; }
+.brand .brand__name .w:first-child .brand__num--gap { padding-inline: .24em 0; }
 .brand__name { display: none; }
-@media (min-width: 460px) { .brand__name { display: inline; } }
+@media (min-width: 360px) { .brand__name { display: inline; } }
+@media (max-width: 459.98px) { .brand__name .w + .w { display: none; } }
 .nav { display: none; }
+/* "jaja" / "haha": the small raised tag after "Zánganos vs. Zancudos" wherever the menu shows that name */
+.ha { font-family: var(--serif); font-style: italic; font-weight: 400; font-stretch: 100%; letter-spacing: 0; text-transform: none; color: var(--bee); font-size: 1.04em; line-height: 0; margin-left: .3em; position: relative; top: -.36em; white-space: nowrap; }
+.drawer__links a .ha { font-size: .6em; top: -.62em; }
 .header-tools { display: flex; align-items: center; gap: 10px; }
 .lang { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line-strong); font-family: var(--mono); font-size: .72rem; letter-spacing: .1em; }
 .lang a, .lang span { padding: 7px 10px; border-radius: 999px; line-height: 1; }
@@ -141,7 +160,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .drawer__foot .btn { width: 100%; }
 
 /* The menu has three forms, by window width:
-   - 1,200px and wider: every name on one line.
+   - 1,200px and wider: every menu name on one line. The site's name stays on two lines beside the emblem
+     ("Flyshot360" over "Fumigación"): with the About page now called "Zánganos vs. Zancudos" in the menu, one
+     line for both no longer fits the page's width.
    - 820 to 1,199px ("stacked"): the names stay, but the longer ones sit on two lines ("Casas y / colonias"),
      the site's name sits on two lines beside the emblem, and under 1,000px the WhatsApp button keeps only
      its icon. Spacing and text tighten smoothly as the window narrows.
@@ -179,8 +200,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .nav a .w { display: inline; }
   .header-cta { padding-inline: clamp(13px, 1.25vw, 18px); }
   .brand { font-size: clamp(.92rem, calc(.1rem + 1.06vw), 1.06rem); gap: 11px; }
-  .brand__name { display: inline; }
-  .brand__name .w:first-child .brand__vs { padding-right: .12em; }
   .brand__mark { width: clamp(38px, 3vw, 44px); height: clamp(38px, 3vw, 44px); }
   .header-tools { gap: 10px; }
 }
@@ -464,6 +483,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .footer__brand { display: grid; gap: 18px; max-width: 30em; }
 .footer__word { font-stretch: 125%; font-weight: 800; font-size: clamp(1.7rem, 6vw, 3.6rem); line-height: .96; letter-spacing: -.03em; }
 .footer__word i { font-family: var(--serif); font-style: italic; font-weight: 400; font-stretch: 100%; color: var(--bee); font-size: 1.14em; }
+.footer__word i.tight { padding-left: .04em; letter-spacing: 0; }
 .footer__tag { font-family: var(--serif); font-style: italic; font-size: 1.5rem; color: var(--muted); line-height: 1.1; }
 .footer__cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 34px 24px; }
 .footer__top > *, .footer__cols > * { min-width: 0; }

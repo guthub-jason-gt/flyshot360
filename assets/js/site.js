@@ -1,4 +1,4 @@
-/* Zánganos vs. Zancudos: site behaviour. No dependencies. */
+/* Site behaviour. No dependencies. */
 (function () {
   'use strict';
   var doc = document, root = doc.documentElement, body = doc.body;
